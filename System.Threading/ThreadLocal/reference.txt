@@ -1,0 +1,2 @@
+This class provides thread-local storage of data.
+https://www.c-sharpcorner.com/UploadFile/1d42da/working-with-thread-local-storagetls-in-C-Sharp/

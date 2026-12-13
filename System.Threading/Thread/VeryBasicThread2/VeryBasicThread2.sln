@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.757
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VeryBasicThread2", "VeryBasicThread2\VeryBasicThread2.csproj", "{41470478-A23B-489B-B55A-26040146434B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{41470478-A23B-489B-B55A-26040146434B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{41470478-A23B-489B-B55A-26040146434B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{41470478-A23B-489B-B55A-26040146434B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{41470478-A23B-489B-B55A-26040146434B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {463CC472-2E65-4685-B638-B69044ABE9A8}
+	EndGlobalSection
+EndGlobal

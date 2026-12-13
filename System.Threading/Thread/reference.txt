@@ -1,0 +1,15 @@
+This class is used to creates and controls a thread, sets its priority, and gets its status.
+
+https://www.geeksforgeeks.org/types-of-threads-in-c-sharp/?ref=rp
+
+
+
+https://dotnettutorials.net/lesson/multithreading-in-csharp/
+By default, every process has at least one thread which is responsible for executing the application code and that thread is called as Main Thread. 
+So, every application by default is a single-threaded application.
+
+Note: All the threading related classes in C# belong to the System.Threading namespace.
+
+You need to use the ParameterizedThreadStart delegate 
+if your method taking any values else you just need to use the ThreadStart delegate which does not take any parameter.
+

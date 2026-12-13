@@ -1,0 +1,1 @@
+This class contains methods for performing volatile memory operations.

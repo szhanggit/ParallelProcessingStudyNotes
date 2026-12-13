@@ -1,0 +1,2 @@
+This class provides a mechanism that access objects in synchronize manner.
+https://dotnettutorials.net/lesson/multithreading-using-monitor/

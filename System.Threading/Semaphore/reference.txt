@@ -1,0 +1,2 @@
+This class is used to limit the number of threads that can access a resource or pool of resources concurrently.
+https://dotnettutorials.net/lesson/semaphore-in-multithreading/
