@@ -1,0 +1,16 @@
+Considering Overhead (P3)
+Parallel execution doesn’t come for free. There are overhead costs associated with setting up and
+managing parallel programming features. If you have only a small amount of work to perform, the
+overhead can outweigh the performance benefit.
+
+Coordinating Data (P3)
+If your pieces of work share common data or need to work in a concerted manner, you will need to
+provide coordination. I explain this is detail in Chapters 3 and 4, but as a general rule, the more
+coordination that is required, the poorer the performance of your parallel program. If the pieces of work
+can be performed in complete isolation from one another, you don’t have to worry. But such situations
+are uncommon, and mostly, you will have to take care to ensure that coordination is used to get the
+results you desire.
+Applying coordination is not hard, but applying just the right amount is a trick that comes with
+forethought and experience. Too much coordination compromises the performance of your parallel
+program; too little gets you unexpected results.
+
