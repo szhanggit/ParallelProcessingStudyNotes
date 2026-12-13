@@ -1,0 +1,88 @@
+D:\Study\ParallelProcessingStudyNotes\001.朝夕多线程\20190824AwaitAsync\MyAsync\AwaitAsyncLibrary\AwaitAsyncClassNew.cs
+    /// 为了并发，为了不阻塞线程，会用异步多线程方法，但是执行顺序又是很“奇怪”的，经常要等待才能完成顺序执行
+    /// await/async之后，同步的方式编写异步执行代码，细思恐极，挺coooool
+-----------------------------------------------------------------------------	
+It is a good idea to check if a new thread has been created.	=> Print Thread.CurrentThread.ManagedThreadId
+-----------------------------------------------------------------------------
+可以认为，加了await 就等同于将await后面的代码，包装成一个回调--其实回调的线程具备多种可能性  
+就好像这样写：task.ContinueWith(t => Console.WriteLine($"This NoReturn End   {Thread.CurrentThread.ManagedThreadId}")); 不过这有可能是个新线程。
+  
+		public async Task NoReturn()
+        {
+            Console.WriteLine($"This NoReturn Start {Thread.CurrentThread.ManagedThreadId}");
+            Task task = Task.Run(() =>
+             {
+                 Console.WriteLine($"This NoReturn Task Start {Thread.CurrentThread.ManagedThreadId}");	//相同的thread id
+                 Thread.Sleep(2000);
+                 Console.WriteLine($"This NoReturn Task  End {Thread.CurrentThread.ManagedThreadId}");	//相同的thread id
+             });
+            await task;  //!!!!!!!!!!!!!!!!!!!!!
+
+            Console.WriteLine($"This NoReturn End   {Thread.CurrentThread.ManagedThreadId}");	//相同的thread id
+        }
+-----------------------------------------------------------------------------
+        public async Task NoReturn()
+        {
+            Console.WriteLine($"This NoReturn Start {Thread.CurrentThread.ManagedThreadId}");
+            await Task.Run(() =>   //!!!!!!!!!!!!!!
+             {
+                 Console.WriteLine($"This NoReturn Task Start {Thread.CurrentThread.ManagedThreadId}");	//相同的thread id
+                 Thread.Sleep(2000);
+                 Console.WriteLine($"This NoReturn Task  End {Thread.CurrentThread.ManagedThreadId}"); //相同的thread id
+             });
+
+            Console.WriteLine($"This NoReturn End   {Thread.CurrentThread.ManagedThreadId}"); //相同的thread id
+        }
+-----------------------------------------------------------------------------
+        public async Task ReturnTask()
+        {
+            Console.WriteLine($"This ReturnTask Start {Thread.CurrentThread.ManagedThreadId}");//调用线程 执行
+            Task task = Task.Run(() =>
+            {
+                Console.WriteLine($"This ReturnTask Task Start {Thread.CurrentThread.ManagedThreadId}");//Task的子线程完成  子线程1！！！！！！！
+                Thread.Sleep(2000);
+                Console.WriteLine($"This ReturnTask Task  End {Thread.CurrentThread.ManagedThreadId}");//Task的子线程完成   子线程1！！！！！！！
+            });//调用线程发起，启动新线程执行内部动作
+
+            await task;//调用线程回去忙自己的事儿
+            Console.WriteLine($"This ReturnTask End   {Thread.CurrentThread.ManagedThreadId}");//Task的子线程完成的    如果没有await 那么应该是调用线程执行
+            //可以认为，加了await 就等同于将await后面的代码，包装成一个回调--其实回调的线程具备多种可能性
+            await Task.Run(() =>
+            {
+                Console.WriteLine($"This ReturnTask2 Task Start {Thread.CurrentThread.ManagedThreadId}");//Task的子线程完成   子线程2！！！！！！！
+                Thread.Sleep(2000);
+                Console.WriteLine($"This ReturnTask2 Task  End {Thread.CurrentThread.ManagedThreadId}");//Task的子线程完成    子线程2！！！！！！！
+            });
+            Console.WriteLine($"This ReturnTask2 End   {Thread.CurrentThread.ManagedThreadId}");
+            //如果再来更多层的await，这个执行顺序，我们心里应该有谱了！
+            //可以用同步编码的形式去写异步！！！！！！！！！！！！！！！！！！！！！！！！
+        }
+-----------------------------------------------------------------------------
+
+
+
+
+public async Task PerformWorkAsync()
+{
+    // Start two tasks running concurrently
+    Task task1 = Task.Run(() => PerformIntensiveWork());
+    Task task2 = Task.Run(() => PerformAdditionalIntensiveWork());
+
+    // Wait for both tasks to complete
+    await Task.WhenAll(task1, task2);
+
+    // Continue processing results
+}
+
+private void PerformIntensiveWork()
+{
+    // Long-running or CPU-intensive work
+}
+
+private void PerformAdditionalIntensiveWork()
+{
+    // Additional long-running or CPU-intensive work
+}
+
+
+		

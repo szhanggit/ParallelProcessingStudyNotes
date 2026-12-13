@@ -1,0 +1,82 @@
+            AsyncCallback callback = ar =>
+            {
+                Console.WriteLine(ar.AsyncState);
+                Console.WriteLine($"btnAsyncAdvanced_Click操作已经完成了。。。{Thread.CurrentThread.ManagedThreadId}");
+            };
+            action.BeginInvoke("btnAsyncAdvanced_Click", callback, "sunday");
+----------------------------------------------------------------------------------------------
+加个进度条
+            //用户必须确定操作完成，才能返回---上传文件，只有成功之后才能预览---需要等到任务计算真的完成后才能给用户返回
+            //action.BeginInvoke("文件上传", null, null);
+            //action.Invoke("文件上传");//同步能保证顺序，但是界面卡死，没有任何提示
+            //希望一方面文件上传，完成后才预览；另一方面，还希望有个进度提示--只有主线程才能操作界面；
+            IAsyncResult asyncResult = action.BeginInvoke("文件上传", null, null);//启动子线程完成计算
+            int i = 0;
+            while (!asyncResult.IsCompleted)//IsCompleted是一个属性，用来描述异步动作是否完成；其实一开始就是个false，异步动作完成后回去修改这个属性为true
+            {
+                //真实开发中，一开始可以读倒文件的size，然后就直接获取已经上传好的size，做个比例就是进度
+                Thread.Sleep(200);
+                if (i < 9)
+                {
+                    this.ShowConsoleAndView($"当前文件上传进度为{++i * 10}%...");
+                }
+                else
+                {
+                    this.ShowConsoleAndView($"当前文件上传进度为99.999%...");
+                }
+                //Thread.Sleep(200);
+                //为啥界面没有实时更新？ 因为线程在忙，忙完之后才能更新-----怎么样才能实时更新呢？当然是让主线程闲下来，其他操作都由子线程完成就行    愿意动手试试的可以加一下助教老师，获取代码自己尝试
+            }			
+----------------------------------------------------------------------------------------------
+子线程如何实时更新主线程：
+//为啥界面没有实时更新？ 因为线程在忙，忙完之后才能更新-----怎么样才能实时更新呢？当然是让主线程闲下来，其他操作都由子线程完成就行    愿意动手试试的可以加一下助教老师，获取代码自己尝试
+----------------------------------------------------------------------------------------------
+用asyncResult.IsCompleted会有200ms误差。用WaitOne更精确。
+            var asyncResult = action.BeginInvoke("调用接口", null, null);
+
+            Console.WriteLine("Do Something Else...........");
+            Console.WriteLine("Do Something Else...........");
+            Console.WriteLine("Do Something Else...........");
+            Console.WriteLine("Do Something Else...........");
+            Console.WriteLine("Do Something Else...........");
+
+            asyncResult.AsyncWaitHandle.WaitOne();//阻塞当前线程，直到收到信号量，从asyncResult发出，无延迟
+            //asyncResult.AsyncWaitHandle.WaitOne(-1);//一直等待
+
+            //asyncResult.AsyncWaitHandle.WaitOne(1500);//阻塞当前线程，等待且最多只等待1000ms，超过就过时了    这个就是用来做超时控制，微服务架构，一个操作需要调用5个接口，如果某个接口很慢，会影响整个流程，可以做超时控制，超时就换接口或者放弃或者给个结果
+            Console.WriteLine("接口调用成功，必须是真实的成功。。");			
+----------------------------------------------------------------------------------------------
+从子线程获取返回值			
+            Func<int> func = this.RemoteService;
+            IAsyncResult asyncResult = func.BeginInvoke(ar =>
+            {
+                int iResult4 = func.EndInvoke(ar);
+            }, null);//异步调用结果，描述异步操作的
+            //int iResult3 = func.EndInvoke(asyncResult);
+            //如果想获取异步调用的真实返回值，只能EndInvoke
+            {
+                Func<string> func2 = () => DateTime.Now.ToString();
+                string sResult = func2.EndInvoke(func2.BeginInvoke(null, null));
+            }
+            {
+                Func<string, string> func2 = s => $"1+{s}";
+                string sResult = func2.EndInvoke(func2.BeginInvoke("Jason", null, null));
+            }			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			

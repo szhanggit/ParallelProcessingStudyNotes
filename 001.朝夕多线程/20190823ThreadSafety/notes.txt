@@ -1,0 +1,117 @@
+D:\Study\ParallelProcessingStudyNotes\001.朝夕多线程\20190823ThreadSafety\MyAsync\MyAsync\Form1.cs
+            for (int i = 0; i < 5; i++)
+            {
+                int k = i;
+                Thread.Sleep(5);
+                Task.Run(() =>
+                {
+                    Console.WriteLine($"This is {i} {k} Start...{Thread.CurrentThread.ManagedThreadId}");
+                    Thread.Sleep(2000);
+                    Console.WriteLine($"This is {i} {k}  End...{Thread.CurrentThread.ManagedThreadId}");
+                });
+            }
+			
+打印出来的i都是5，一定要k这个本地变量帮忙。
+i虽然是本地变量，但当循环都结束后也许子线程才刚启动。如果循环中可以堵塞5秒左右，i就会变得跟k一样。
+---------------------------------------------------------------------------------------------------------------------
+            #region 什么是线程安全问题 
+            //多线程去访问同一个集合，有问题吗？一般是没问题的  线程安全问题都是出在修改一个对象的
+            List<int> intList = new List<int>();
+            for (int i = 0; i < 10000; i++)
+            {
+                Task.Run(() =>//多线程之后，结果就变成小于10000--就是有的数据丢失了---
+                {
+                    intList.Add(i);
+                });
+            }
+            //多线程安全问题：一段代码，单线程执行和多线程执行结果不一致，就表明有线程安全问题
+            //List是个数组结构，在内存上是连续摆放的，假如同一时刻，去增加一个数据，都是操作同一个内存位置，2个cpu同时发了命令，内存先执行一个再执行一个，就出现覆盖	
+---------------------------------------------------------------------------------------------------------------------
+加个锁就能解决上面的问题。
+---------------------------------------------------------------------------------------------------------------------
+private static readonly object LOCK = new object();		//这是官方最标准写法。
+锁定一个内存引用。就是在stack里锁定一个内存地址。把flag的值放heap里。
+Lock(null) 是非法的。
+---------------------------------------------------------------------------------------------------------------------
+Lock相关测试：
+在main方法里有一个racing condition。在TestLock class里有另一个racing condition。同时在TestLock class里有一个lock。
+lock(Test.TestLock_Lock)
+{
+
+}	加入我是希望主程序和方法是并发的，如果共用一个锁变量，就会出现相互阻塞。
+只有锁不同变量才是安全的。
+
+如果搞非静态锁会怎么样？
+private readonly object TestLock_LockTEmp = new object();
+如果有2个TestLock class实例，每个里都有race condition，这时最好不要用静态。否则就变成两个实例公用一把锁。
+
+private readonly string TestLock_LockString = "asdfasdf";
+在C#设计中，字符串变量是用享元设计模式。如果多处都定义上面的锁，那其实都是一把锁。
+
+public class TestLockGeneric<T>
+{
+	private static readonly object TestLock_Lock = new object();
+	
+}
+
+TestLockGeneric<int>.Show(1);	--1
+TestLockGeneric<int>.Show(1);	--2
+TestLockGeneric<TestLock>.Show(1);	--3
+1和2算作同一个类。3因为是不同类型，不能被算为同一个类。
+静态变量只在同一个类里被共享。
+
+
+lock(this)	//有n个实例，就有n把锁。
+{
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			

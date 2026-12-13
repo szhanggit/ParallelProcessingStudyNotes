@@ -1,0 +1,119 @@
+.NetFramework 1.0 1.1
+
+ThreadStart threadStart = () =>
+{
+	Console.WriteLine($"This is Thread Start {Thread.CurrentThread.ManagedThreadId}");
+	Thread.Sleep(2000);
+	Console.WriteLine($"This is Thread End {Thread.CurrentThread.ManagedThreadId}");
+};
+Thread thread = new Thread(threadStart);
+thread.Start();
+-----------------------------------------------------------------------------------------------------
+Very hard to use Thread APIs. 不靠谱。
+因为线程资源是操作系统处理，不是CLR。
+-----------------------------------------------------------------------------------------------------
+.NetFramework 2.0
+                //.NetFramework  2.0(新的CLR) ThreadPool:池化资源管理设计思想，线程是一种资源，之前每次要用线程，就去申请一个线程，使用完之后，释放掉；池化就是做一个容器，容器提前申请5个线程，程序需要使用线程，直接找容器获取，用完后再放回容器(控制状态)，避免频繁的申请和销毁；容器自己还会根据限制的数量去申请和释放；
+                //1 线程复用  2 可以限制最大线程数量
+                WaitCallback callback = o =>
+                    {
+                        Console.WriteLine($"This is ThreadPool Start {Thread.CurrentThread.ManagedThreadId}");
+                        Thread.Sleep(2000);
+                        Console.WriteLine($"This is ThreadPool  End {Thread.CurrentThread.ManagedThreadId}");
+                    };
+                ThreadPool.QueueUserWorkItem(callback);
+-----------------------------------------------------------------------------------------------------
+                //.NetFramework  3.0  Task被称之为多线程的最佳实践！1 Task线程全部是线程池线程 2 提供了丰富的API，非常适合开发实践
+                Action action = () =>
+                  {
+                      Console.WriteLine($"This is Task Start {Thread.CurrentThread.ManagedThreadId}");
+                      Thread.Sleep(2000);
+                      Console.WriteLine($"This is Task  End {Thread.CurrentThread.ManagedThreadId}");
+                  };
+                Task task = new Task(action);
+                task.Start();
+-----------------------------------------------------------------------------------------------------
+                //Parallel可以启动多线程，主线程也参与计算，节约一个线程；
+                //可以通过ParallelOptions轻松控制最大并发数量
+                //Parallel.f
+                Parallel.Invoke(
+                    () =>
+                  {
+                      Console.WriteLine($"This is Parallel Start1 {Thread.CurrentThread.ManagedThreadId}");
+                      Thread.Sleep(2000);
+                      Console.WriteLine($"This is Parallel  End1 {Thread.CurrentThread.ManagedThreadId}");
+                  },
+                    () =>
+                    {
+                        Console.WriteLine($"This is Parallel Start2{Thread.CurrentThread.ManagedThreadId}");
+                        Thread.Sleep(2000);
+                        Console.WriteLine($"This is Parallel  End2{Thread.CurrentThread.ManagedThreadId}");
+                    },
+                    () =>
+                    {
+                        Console.WriteLine($"This is Parallel Start3{Thread.CurrentThread.ManagedThreadId}");
+                        Thread.Sleep(2000);
+                        Console.WriteLine($"This is Parallel  End3{Thread.CurrentThread.ManagedThreadId}");
+                    },
+                    () =>
+                    {
+                        Console.WriteLine($"This is Parallel Start4{Thread.CurrentThread.ManagedThreadId}");
+                        Thread.Sleep(2000);
+                        Console.WriteLine($"This is Parallel  End4{Thread.CurrentThread.ManagedThreadId}");
+                    }
+                    );
+-----------------------------------------------------------------------------------------------------
+Task.Run
+Task.WaitAll
+Task.WatiAny
+
+Task.Run(() =>
+	Task.WaitAny(....);
+);
+-----------------------------------------------------------------------------------------------------
+It is better solution:
+TaskFactory taskFactory = new TaskFactory();
+taskFactory.ContinueWhenAll();
+taskFactory.ContinueWhenAny();
+-----------------------------------------------------------------------------------------------------
+
+Task.WaitAll(taskList.ToArray()); 一定要在taskFactory.ContinueWhenAll后运行。
+
+
+
+            //等着全部任务完成后，启动一个新的task来完成后续动作
+            taskList.Add(taskFactory.ContinueWhenAll(taskList.ToArray(), tArray =>
+            {
+                Console.WriteLine($"来个庆功宴，部署联调测试 {Thread.CurrentThread.ManagedThreadId}");
+            }));
+            //continue的后续线程，可能是新线程，可能是刚完成任务的线程，还可能是同一个线程，不可能是主线程
+
+            //Task.Run(() =>//意味着方法体里面的东西，由一个新的线程去执行
+            //{ //不是推荐做法， 1 尽量不要线程套线程，其实有现成更优秀的方法   2 这里全部是子线程完成的，不能直接操作界面的
+
+            Task.WaitAny(taskList.ToArray());
+            //阻塞当前线程，直到任一任务结束----主线程被阻塞，所以卡界面
+            Console.WriteLine("项目里程碑达成，收取20%的费用");
+
+            //既需要多线程来提升性能，又需要在多线程全部完成后才能执行的操作
+            Task.WaitAll(taskList.ToArray());
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
