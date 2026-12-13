@@ -1,0 +1,65 @@
+﻿select p.ProductCode, max(p.ProgramId) from Product p with(nolock)
+inner join Voucher v with(nolock) on p.Id = v.ProductId
+where p.VoucherNumberGenerateWay = 1 and v.[Status] = 256
+AND p.MultipleSelectionType is not null 
+group by p.ProductCode
+
+
+
+select * from Product with(nolock) where ProductCode = 'CAMYMMDD07'		--2239
+select * from Product with(nolock) where ProductCode = 'CAMYMMDD09'		--2247
+select * from Product with(nolock) where ProductCode = 'CAMYMMDD10'		--2165
+select * from Product with(nolock) where ProductCode = 'YSO03004'		--2272
+select * from Product with(nolock) where ProductCode = 'YSO03009'		--2271
+select * from Product with(nolock) where ProductCode = 'YSO03011'		--2270
+
+select * from Product with(nolock) where ProductCode = 'YSOYMMDD03'		--2263
+select * from Product with(nolock) where ProductCode = 'TTSTA02000123123'		--3792
+select * from Product with(nolock) where ProductCode = 'TTSTA12000123124'		--3795
+select * from Product with(nolock) where ProductCode = 'TTSTA12000603603'		--3802
+
+
+select count(1) from Voucher v with(nolock) 
+inner join VoucherStock_A stock on v.VoucherNumber = stock.VoucherNumber AND v.ProgramId = stock.ProgramId
+where v.ProductId in (2239) AND v.[Status] = 256
+select count(1) from Voucher v with(nolock) 
+inner join VoucherStock_A stock on v.VoucherNumber = stock.VoucherNumber AND v.ProgramId = stock.ProgramId
+where v.ProductId in (2247) AND v.[Status] = 256
+select count(1) from Voucher v with(nolock) 
+inner join VoucherStock_A stock on v.VoucherNumber = stock.VoucherNumber AND v.ProgramId = stock.ProgramId
+where v.ProductId in (2165) AND v.[Status] = 256
+
+
+select count(1) from Voucher v with(nolock) 
+inner join VoucherStock_A stock on v.VoucherNumber = stock.VoucherNumber AND v.ProgramId = stock.ProgramId
+where v.ProductId in (2272) AND v.[Status] = 256
+select count(1) from Voucher v with(nolock) 
+inner join VoucherStock_A stock on v.VoucherNumber = stock.VoucherNumber AND v.ProgramId = stock.ProgramId
+where v.ProductId in (2271) AND v.[Status] = 256
+select count(1) from Voucher v with(nolock) 
+inner join VoucherStock_A stock on v.VoucherNumber = stock.VoucherNumber AND v.ProgramId = stock.ProgramId
+where v.ProductId in (2270) AND v.[Status] = 256
+
+select count(1) from Voucher v with(nolock) 
+inner join VoucherStock_A stock on v.VoucherNumber = stock.VoucherNumber AND v.ProgramId = stock.ProgramId
+where v.ProductId in (2263) AND v.[Status] = 256
+select count(1) from Voucher v with(nolock) 
+inner join VoucherStock_A stock on v.VoucherNumber = stock.VoucherNumber AND v.ProgramId = stock.ProgramId
+where v.ProductId in (3792) AND v.[Status] = 256
+select count(1) from Voucher v with(nolock) 
+inner join VoucherStock_A stock on v.VoucherNumber = stock.VoucherNumber AND v.ProgramId = stock.ProgramId
+where v.ProductId in (3795) AND v.[Status] = 256
+select count(1) from Voucher v with(nolock) 
+inner join VoucherStock_A stock on v.VoucherNumber = stock.VoucherNumber AND v.ProgramId = stock.ProgramId
+where v.ProductId in (3802) AND v.[Status] = 256
+
+
+
+
+
+
+
+select * from TempVoucherBuffer
+delete from TempVoucherBuffer
+
+

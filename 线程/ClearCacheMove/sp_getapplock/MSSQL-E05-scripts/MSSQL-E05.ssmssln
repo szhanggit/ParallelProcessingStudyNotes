@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# SQL Server Management Studio Solution File, Format Version 13.00
+VisualStudioVersion = 14.0.23107.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "scripts_spapplock", "scripts_spapplock\scripts_spapplock.ssmssqlproj", "{43634982-E88B-4016-89F0-9EAA506850C6}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "scripts_spgetpace", "scripts_spgetpace\scripts_spgetpace.ssmssqlproj", "{003CF97B-813B-4EDC-985E-19F37FE2B8A4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Default|Default = Default|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9A9FDAD4-120D-4C89-82DE-E647A36310A1}.Default|Default.ActiveCfg = Default
+		{43634982-E88B-4016-89F0-9EAA506850C6}.Default|Default.ActiveCfg = Default
+		{003CF97B-813B-4EDC-985E-19F37FE2B8A4}.Default|Default.ActiveCfg = Default
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,4 @@
+https://www.hansmichiels.com/2016/09/18/how-to-protect-your-stored-procedures-against-multiple-concurrent-executions-sql-server-series/
+
+DECLARE @RaiseError BIT = 1
+exec StoredProcUsingAppLock @RaiseError;

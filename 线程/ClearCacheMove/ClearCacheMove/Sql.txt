@@ -1,0 +1,21 @@
+﻿select distinct p.ProductCode from Product p with(nolock)
+inner join Voucher v with(nolock) on p.Id = v.ProductId
+where p.VoucherNumberGenerateWay = 1 and v.[Status] = 256
+AND p.MultipleSelectionType is not null AND p.CreatedOn > '2020-01-25'
+
+
+
+select * from Product with(nolock) where ProductCode = 'TSTEGVF008'		--5671
+select * from Product with(nolock) where ProductCode = 'CMBTST04'		--5672
+select * from Product with(nolock) where ProductCode = 'TSTPE001'		--5684
+
+
+select * from Voucher with(nolock) where ProductId in (5671) AND [Status] = 256
+select * from Voucher with(nolock) where ProductId in (5672) AND [Status] = 256
+select * from Voucher with(nolock) where ProductId in (5684) AND [Status] = 256
+
+
+
+exec spUpdateVoucherStatusForClearCache N'VoucherStock_A', 2150, N'19000101', N'39990101', null, N'aaaaa'
+exec spUpdateVoucherStatusForClearCache N'VoucherStock_A', 2173, N'19000101', N'39990101', null, N'bbbbb'
+exec spUpdateVoucherStatusForClearCache N'VoucherStock_A', 2175, N'19000101', N'39990101', null, N'ccccc'

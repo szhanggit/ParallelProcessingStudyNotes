@@ -1,0 +1,65 @@
+ static void Main(string[] args)
+
+        {
+
+            Console.WriteLine(string.Format("program begin:  ManagedThreadId: {0}, IsBackground: {1} ", Thread.CurrentThread.ManagedThreadId, Thread.CurrentThread.IsBackground));
+
+            //ConcurrentDictionary<int, int> dic = new ConcurrentDictionary<int, int>();
+
+            Dictionary<int, int> dic = new Dictionary<int, int>();
+
+ 
+
+            Parallel.For(0, 9, i =>
+
+            {
+
+                Console.WriteLine(string.Format("i: {0} begin:  ManagedThreadId: {1}, IsBackground: {2} ", i, Thread.CurrentThread.ManagedThreadId, Thread.CurrentThread.IsBackground));
+
+                Random Rnd = new Random(); int k = Rnd.Next(1, 12);
+
+                if (Thread.CurrentThread.IsBackground)
+
+                {
+
+                    Thread.Sleep(10000 * k);
+
+                }
+
+                else
+
+                {
+
+                    Thread.Sleep(100*k);
+
+                }
+
+ 
+
+                //dic.TryAdd(i,i);
+
+                dic.Add(i,i);
+
+                Console.WriteLine(string.Format("i: {0} end:  ManagedThreadId: {1}, IsBackground: {2} ", i, Thread.CurrentThread.ManagedThreadId, Thread.CurrentThread.IsBackground));
+
+ 
+
+            });
+
+ 
+
+            Console.WriteLine(string.Format("program end:  ManagedThreadId: {0}, IsBackground: {1} ", Thread.CurrentThread.ManagedThreadId, Thread.CurrentThread.IsBackground));
+
+ 
+
+            foreach (var item in dic)
+
+            {
+
+                Console.WriteLine(string.Format("{0}|{1}", item.Key.ToString(), item.Value.ToString()));
+
+            }
+
+            Console.ReadKey();
+
+        }
