@@ -1,0 +1,3 @@
+This class provides a mechanism for executing a method on a thread pool thread at specified intervals. You are not allowed to inherit this class.
+
+https://www.dotnetperls.com/timer
