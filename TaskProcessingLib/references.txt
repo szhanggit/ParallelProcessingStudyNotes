@@ -1,0 +1,5 @@
+https://dotnettutorials.net/lesson/task-parallel-library-overview/
+Points to Remember while working with Parallel Programming:
+
+The Tasks must be independent.
+Order of the execution does not matter
