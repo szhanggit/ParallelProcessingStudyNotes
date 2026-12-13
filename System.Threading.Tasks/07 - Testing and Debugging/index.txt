@@ -1,0 +1,2 @@
+7-4:	Go to debug => Windows => Parallel Tasks	(select a task and freeze it)
+7-5:	Go to debug options => Debugging (General) => uncheck Enable Just My Code

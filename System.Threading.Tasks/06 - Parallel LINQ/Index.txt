@@ -1,0 +1,36 @@
+Listing_01		very basic sourceData.AsParallel()
+Listing_02		very basic sourceData.AsParallel()
+Listing_03		sourceData.AsParallel().Select(item => Math.Pow(item, 2));
+Listing_04		A PLINQ Filtering Query
+Listing_05		sourceData.AsParallel().AsOrdered()
+Listing_06		sourceData.AsParallel().AsOrdered() with dynamic types
+
+Listing_07		AsUnordered()
+Listing_08		ForAll()
+Listing_09		Deferred query execution	IEnumerable<double> results =
+                sourceData.AsParallel().Select(item => {
+                    Console.WriteLine("Processing item {0}", item);
+                    return Math.Pow(item, 2);
+                });
+
+
+
+Listing_10		
+you can force immediate execution by calling the
+ToArray(), ToDictionary(), or ToList() extension methods as the last element in a PLINQ query.
+
+
+Listing_11		.WithExecutionMode(ParallelExecutionMode.ForceParallelism)
+Listing_12		.WithDegreeOfParallelism(2)
+Listing_13		AsSequential() is the opposite of AsParallel().
+Listing_14		AggregateException
+Listing_15		.WithCancellation(tokenSource.Token)
+Listing_16		
+You can control how the
+results are passed from the Tasks to the consumer by using the WithMergeOptions()
+
+Use a custom data partitioner
+Listing_17
+Listing_18
+Listing_19
+Listing_20

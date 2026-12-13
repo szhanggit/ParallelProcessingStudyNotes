@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.757
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReturnValue3", "ReturnValue3\ReturnValue3.csproj", "{22E5E69C-9E2F-416C-A2BE-5CF0D98D1CA0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{22E5E69C-9E2F-416C-A2BE-5CF0D98D1CA0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22E5E69C-9E2F-416C-A2BE-5CF0D98D1CA0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22E5E69C-9E2F-416C-A2BE-5CF0D98D1CA0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22E5E69C-9E2F-416C-A2BE-5CF0D98D1CA0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9B7D23E6-7F8E-4DC0-9A86-D557D9DBF731}
+	EndGlobalSection
+EndGlobal

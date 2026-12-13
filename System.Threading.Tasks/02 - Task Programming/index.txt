@@ -1,0 +1,30 @@
+Listing_01			Very Basic Task.Factory.StartNew(());
+Listing_02			Four forms to create a task.
+Listing_03			Four forms to create a task with passing an object parameter.
+Listing_04			To create a task with passing a strong type parameter.
+Listing_05			To create a task with passing an object type parameter and a strong return type.
+Listing_06			Task.Factory.StartNew(()) with return type.
+--------------------------------------------------------------------------------------------------------
+Listing_07			Single CancellationToken
+Listing_08			Single CancellationToken with cancellation delegate
+Listing_09			Single CancellationToken with wait handle	(token.IsCancellationRequested        &&      token.WaitHandle.WaitOne();)
+Listing_10			Cancel many tasks by one CancellationToken
+Listing_11			create a token that is composed from several CancellationTokens that will be cancelled if any of the underlying tokens is cancelled.
+Listing_12			determine if a Task has been cancelled by checking the IsCancelled property (token1.ThrowIfCancellationRequested();  Good way to handle cancellation)
+
+Listing_13			put Tasks to sleep is to use the wait handle of a CancellationToken (token.WaitHandle.WaitOne(10000);)
+Listing_14			Using Classic Sleep (Thread.Sleep(10000);)
+Listing_15			Thread.SpinWait(10000);
+Listing_16			Waiting for a Single Task (task.Wait();)
+
+Listing_17			Waiting for Several Tasks Task.WaitAll(task1, task2);
+Listing_18			waits for one of a set of tasks to complete int taskIndex = Task.WaitAny(task1, task2);
+
+Listing_19			Handling Exceptions in Tasks
+Listing_20			ex.Handle
+
+Listing_21			task1.IsCompleted; task1.IsFaulted; task1.IsCanceled
+Listing_22			Using a Custom Escalation Policy
+Listing_23			Executing Tasks Lazily
+
+Task.Run()

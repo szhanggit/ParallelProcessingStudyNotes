@@ -1,0 +1,29 @@
+Listing_01		standard Parallel.For
+Listing_02		Parallel.Invoke
+Listing_03		Basic Parallel For Loop
+Listing_04		Basic Parallel.ForEach
+Listing_05		Parallel.ForEach with yield return i;
+Listing_06		ParallelOptions options = new ParallelOptions() { MaxDegreeOfParallelism = 1 }; Setting this property to -1 means no concurrency limit is set.
+Listing_07		state.Stop();	Iterations that are already running may continue to be performed
+Listing_08		state.Break();	iterations may be already running (including those that are processing later items) and will complete
+Listing_09		ParallelLoopResult
+Listing_10		Canceling Parallel Loops with a condition.
+
+Listing_11		share data between parallel loop iterations with interlock
+Listing_12		share data between parallel loop iterations with lock
+Listing_13
+
+Partitioning
+Listing_14
+Listing_15
+Listing_16
+Listing_17
+Listing_18
+Listing_19
+Listing_20
+Listing_21
+Listing_22
+Listing_23
+Listing_24
+Listing_25
+Listing_26
