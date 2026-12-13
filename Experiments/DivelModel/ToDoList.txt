@@ -1,0 +1,4 @@
+1. Add text logs
+2. Add time measure
+3. Auto unit testing
+4. Try to use executing pool (like the one in move batch) to replace workHandler.

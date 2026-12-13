@@ -1,0 +1,30 @@
+﻿CREATE TABLE [dbo].[MessageQueue]
+(
+[Id] [int] NOT NULL IDENTITY(1, 1) NOT FOR REPLICATION,
+[Message] varchar(100) NULL,
+[CreatedDate] DateTime NULL,
+[ProcessedDate] DateTime NULL,
+[ProcessingMsgId] varchar(100) NULL,
+[MessageStatus] int NULL,
+PRIMARY KEY CLUSTERED ([Id] ASC),
+)
+GO
+
+
+CREATE TYPE [dbo].[MessageListType] AS TABLE(
+	[Message] varchar(100) NULL
+)
+GO
+
+
+CREATE PROCEDURE [dbo].[spAddMessage]
+@MessageList MessageListType READONLY
+AS
+BEGIN
+      SET NOCOUNT ON
+
+	  insert into MessageQueue ([Message], CreatedDate, MessageStatus)
+	  select [Message], GETDATE() as CreatedDate, 0 as MessageStatus from @MessageList;
+END
+
+

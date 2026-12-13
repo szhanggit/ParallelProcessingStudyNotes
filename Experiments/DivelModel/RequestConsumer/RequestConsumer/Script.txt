@@ -1,0 +1,13 @@
+﻿CREATE PROCEDURE [dbo].[spUpdateMessageProcessDate]
+@MessageList MessageListType READONLY
+AS
+BEGIN
+      SET NOCOUNT ON
+
+	  update mq
+	  set mq.ProcessedDate = GETDATE() 
+	  from MessageQueue mq (nolock)
+	  inner join @MessageList ml on mq.Message = ml.Message
+END
+
+

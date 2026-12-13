@@ -1,0 +1,247 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace LongProcessingServer.Common
+{
+    public class WebConsts
+    {
+        //Basic consts
+        public static readonly int NO_ID = -999;
+
+        public const string ONE = "1";
+        public const string NEGTIVEONE = "-1";
+        public const string Underline = "_";
+        public const string Nmatch = "NotMatch";
+        public const string NAME = "Name";
+        public const string CLIENTNAME = "ClientName";
+        public const string SALESEMAIL = "SalesEmail";
+        public const string VALIDAT = "ValidAt";
+        public const string CREATEBYSYSTEM = "CreateBySystem";
+        public const string STATUS = "Status";
+        public const string VERSION = "Version";
+        public const string QUOTATIONNUMBER = "QuotationNumber";
+        public const string MODE = "Mode";
+        public const string WIZARDQUOTATIONNUMBER = "Wizard_Quotation_Number";
+        public const string ORDERNUMBER = "ORDERNUMBER";
+        public const string ORDERLINE = "OrderLine";
+        public const string QUOTATIONLIST = "QuotationList";
+        public const string WIZARDKEY = "WizardKey";
+        public const string WIZARDIDENTITY = "WizardIdentity";
+        public const string WIZARDTYPE = "WizardType";
+        public const string STEP = "Step";
+        public const string MASTER = "MASTER";
+        public const string FINISHURL = "FinishUrl";
+        public const string WIZARDCACHEKEY = "WizardCacheKey";
+        public const string STEPNUMBER = "StepNumber";
+        public const string CLIENT = "CLIENT";
+        public const string CLIENTQUOTATIONID = "ClientQuotationId";
+        public const string AspxSuffix = ".aspx";
+        public const string DateFormat = "MM/dd/yyyy";
+        public static readonly TimeSpan CacheTimeout = TimeSpan.FromHours(1);
+        public const string PRODUCTCODE = "ProductCode";
+        public const string PRODUCTCODES = "ProductCodes";
+        public const string GRIDVIEWPRODUCTPAGESIZE = "GridViewProductPageSize";
+        public const string PRODUCTVERSIONID = "ProductVersionId";
+        public const string CANEXPORTEMAIL = "CanExportEmail";
+        public const string CanExportContainFootNoteEmail = "CanExportContainFootNoteEmail";
+        public const string CanPreviewContainFootNoteEmail = "CanPreviewContainFootNoteEmail";
+        public const string CANEXPORTATTACHMENT = "CanExportAttachment";
+        public const string BUSINESSMODELID = "BusinessModelId";
+        public const string BUSINESSMODELIDSOLDPRICE = "BusinessModelIdForSoldPrice";
+        public const string CANADDSOLDPRICE = "CanAddSoldPrice";
+        public const string CANADDFEESOLDPRICE = "CanAddFeeSoldPrice";
+        public const string BUSINESSTYPEID = "BusinessTypeId";
+        public const string UPLOADFILECONTROL = "uploadfilecontrol";
+        public const string ENABLED = "Enabled";
+        public const string CACHEKEY = "CacheKey";
+        public const string TRUSTBONDMODELCACHEKEY = "TrustBondModelCacheKey";
+        public const string EXTTWORDERLINETRUSTACCOUNT = "EXT_TW_OrderLineTrustAccount";
+        public const string ORDERLINETRUSTACCOUNTLIST = "OrderLineTrustAccountList";
+        public const string ORDERLINETRUSTACCOUNTID = "OrderLineTrustAccountId";
+        public const string DEFAULTTRUSTACCOUNT = "DefaultTrustAccount";
+        public const string DEFAULTTRUSTAMOUNT = "DefaultTrustAmount";
+        public const string DEFAULTTRUSTEXPIRYPOLICYID = "DefaultTrustExpiryPolicyId";
+        public const string DISPLAYISSUEDQUANTITY = "DisplayIssuedQuantity";
+        public const string DISPLAYGETAPPROVAL = "DisplayGetApproval";
+        public const string ORDERBASIC = "OrderBasic";
+        public const string CLIENTDETAIL = "ClientDetail";
+        public const string QuotationProductConfig = "QuotationProductConfig";
+        public const string DIRECTLY = "directly";
+        public const string INDIRECT = "indirect";
+        public const string MEDIALIBRARY = "MediaLibrary";
+        public const string TERM = "term";
+        public const string IMAGECONTENTTAG = "ImageContentTag";
+        public const string PRODUCTCUSTOMIZE = "ProductCustomize";
+        public const string PRODUCTDEFAULTPRICING = "ProductDefaultPricing";
+        public const string ProductViewModel = "ProductViewModel";
+        public const string TriggerTimeId = "TriggerTimeId";
+        public const string DELIVERYMETHOD = "DeliveryMethod";
+        public const string CANMODIFY = "CanModify";
+        public const string ORDERPRODUCTLIST = "OrderProductList";
+        public const string CREATEDFROM = "CreatedFrom";
+        public const string CREATEDTO = "CreatedTo";
+        public const string ORDERLIST = "OrderList";
+        public const string EMVORDERLIST = "EMVOrderList";
+        public const string ORDERGROUPLIST = "OrderGroupList";
+        public const string OrderGroupLogSearch = "OrderGroupLogSearch";
+        public const string ADHOCRULELIST = "AdHocRuleList";
+        public const string ERRORMESSAGE = "ErrorMessage";
+        public const string ERRORPAGE = "ErrorPage";
+        public const string QUOTATIONBASICPROPERTIES = "QuotationBasicProperties";
+        public const string EMAIL = "Email";
+        public const string SLMS = "Slms";
+        public const string ORDERLINEID = "OrderLineId";
+        public const string ORDERDETAIL = "OrderDetail";
+        public const string ORDERGROUPDETAIL = "OrderGroupDetail";
+        public const string QUOTATIONSERVICEFEELIST = "QuotationServiceFeeList";
+        public const string DOWNLOAD = "Download";
+        public const string QUOTATIONADDSERVICEFEE = "QuotationAddServiceFee";
+        public const string REIMBURSEMENT = "Reimbursement";
+        public const string QUOTATION = "Quotation";
+        public const string RolesXml = "Roles.xml";
+        public const string BINFOLDER = "BinFolder";
+        public const string ORDERPUBLISHSERVICE = "OrderPublishService";
+        public const string ORDERPRODUCTDETAIL = "OrderProductDetail";
+        public const string IMAGEWIDTH = "ImageWidth";
+        public const string IMAGEHEIGHT = "ImageHeight";
+        public const string COMPOSITEIMAGE = "CompositeImage";
+        public const string KEYWORD = "Keyword";
+        public const string ORDER = "Order";
+        public const string ORDERGROUP = "OrderGroup";
+        public const string QUOTATIONDETAIL = "QuotationDetail";
+        public const string CHANGEBUSINESSMODEL = "ChangeBusinessModel";
+        public const string MERCHANTID = "MerchantId";
+        public const string COUNTRY = "Country";
+        public const string STATEORPROVINCE = "StateOrProvince";
+        public const string CITY = "City";
+        public const string ID = "Id";
+        public const string DEBUG = "Debug";
+        public const string QUOTATIONAPPROVED = "QuotationApproved";
+        public const string QUOTATIONCREATED = "QuotationCreated";
+        public const string QUOTATIONSUBMITTED = "QuotationSubmitted";
+        public const string QUOTATIONTYPE = "QuotationType";
+        public const string SALES = "Sales";
+        public const string ServiceFeeName = "ServiceFeeName";
+        public const string ServiceFeeDescription = "ServiceFeeDescription";
+        public const string HIDEACTION = "HideAction";
+        public const string ADVANCEDBILLINGCHECKBOX = "AdvancedBillingCheckBox";
+        public const string QUOTATIONSERVICEFEE = "ServiceFee_Quotation";
+        public const string CANEDIT = "CanEdit";
+        public const string TAX = "Tax";
+        public const string DOWNLOADFOLDER = "DownloadFolder";
+        public const string DATAINPUTMASK = "datainputmask";
+        public const string ATTACHMENTMANAGECONTROL = "AttachmentManageControl";
+        public const string ATTACHMENTMANAGEORDERCONTROL = "AttachmentManageOrderControl";
+        public const string SHOWPREVIEW = "ShowPreview";
+        public const string DISPLAYSMSTAB = "DisplaySmsTab";
+        public const string DISPLAYCLIENTTAB = "DisplayClientTab";
+        public const string VOUCHERID = "VoucherId";
+        public const string START = "Start";
+        public const string END = "End";
+        public const string ROOTMENU = "RootMenu";
+        public const string TIMEOUTFLAG = "TimeoutFlag";
+        public const string VOUCHERS = "vouchers";
+        public const string TAG_NAME = "{Name}";
+        public const string TAG_EMAILSUBJECT = "{EmailSubject}";
+        public const string TAG_GREETINGS = "{Greetings}";
+        public const string TAG_SMSGREETINGS = "{SMSGreetings}";
+        public const string TAG_FOOTNOTE = "{FOOTNOTE}";
+        public const string TAG_FIXFOOTNOTE = "{FixFootnote}";
+        public const string TAG_CSURL = "{CSURL}";
+        public const string TAG_StoreURL = "{Store_URL}";
+        public const string TAG_BannerImage = "{BANNER_IMAGE}";
+        public const string TAG_PRODUCTNAME = "{PRODUCT_NAME}";
+        public const string IsValid = "IsValid";
+
+        public const string ExcelDateFormat = "yyyy/MM/dd";
+        public const string ExpiryDateFormat = "yyyy/MM/dd HH:mm:ss";
+        public const string ExchangeDateTimeFormat = "MM/dd/yyyy HH:mm:ss";
+        public const string UPLOADFOLDER = "UploadFolder";
+        public const string TYPE = "Type";
+        public const string TagApplyCondition = "TagApplyCondition";
+        public const string XLS = "xls";
+        public const string PDF = "pdf";
+        public const string UPLOADER = "uploader";
+        public const string SoldPriceDataInputMask = "{0}, 'allowMinus': false";
+        public const string DeliveryMethod = "DeliveryMethod";
+
+        public const string SEVENELEVENPROGRAMCODE = "SevenElevenProgramCode";
+        public const string FAMILYMARTPROGRAMCODE = "FamilyMartProgramCode";
+        public const string SOFTWORLDPROGRAMCODE = "SoftWorldProgramCode";
+
+        public const int PageSizeAll = 100000;
+
+        public const string Default = "Default";
+        public const string B2B = "B2B";
+        public const string B2C = "B2C";
+        public const string FIXEXPIRYDATE = "FixExpiryDate";
+        public const string ROLENAME_PRODUCTMANAGER = "ProductManager";
+
+        public const string ProductName = "{PRODUCT_NAME}";
+        public const string Name = "{Name}";
+        public const string ExpirationDate = "{END_DATE}";
+        public const string GRTPCExpirationDate = "{GR.ExpiryDate}";
+        public const string ShortUrlAuthCode = "{ShortUrlAuthCode}";
+        public const string VoucherNumber = "{VOUCHER_NUMBER}";
+        public const string ActiveDate = "{ACTIVE_DATE}";
+        public const string ShortUrl = "{ShortUrl}";
+        public const string Fake_ExpirationDate = "{Expiry Date}";
+        public const string Fake_VoucherNumber = "{Voucher Number}";
+        public const string GUIDUrl = "{GUID_URL}";
+
+        public const string OrderGroupNumber = "OrderGroupNumber";
+        public const string OrderGroupCreateWizardPage = "~/Pages/OrderGroupCreateWizard.aspx?OrderGroupNumber={0}";
+        public const string OrderGroupDetailPage = "~/Pages/OrderGroupDetail.aspx?OrderGroupNumber={0}";
+
+        public const string AdHocRuleProductEmailCustomize = "AdHocRuleProductEmailCustomize";
+        public const string AdHocRuleProductSLMSCustomize = "AdHocRuleProductSLMSCustomize";
+
+
+        public const string VoucherIssuer = "VoucherIssuer";
+        public const string VoucherIssuerSubUrl = "VoucherIssuerSubUrl";
+        public const string MerchantAcquirer = "MerchantAcquirer";
+        public const string ResellerSoldPrice = "ResellerSoldPrice";
+        public const string BTrigger = "BTrigger";
+        public const string DFII = "DFII";
+        public const string SE = "SE";
+        public const string History = "History";
+
+
+        public const int MaxShopNameLength = 100;
+        public const int MaxContactNameLength = 50;
+        public const int MaxContactPhoneLength = 50;
+        public const int MinStatusNum = 0;
+        public const int MaxStatusNum = 9;
+        public const int MaxDetailAddressLength = 500;
+        public const int MaxDistrictLength = 100;
+        public const int MaxCityLength = 50;
+        public const int MaxStateLength = 50;
+        public const int MaxCountryLength = 50;
+        public const int MaxPostcodeLength = 20;
+        public const int MaxSubsidiaryUEN = 30;
+        public const int MaxSubsidiaryName = 100;
+
+        public const string SheetName_PaperVoucherExchangeTime = "Paper Voucher Exchange Time";
+
+        public const string InternalDataError = "Internal Data Error";
+        public const string CacheManagementError = "Cache Management Error";
+        public const string E0001 = "E0001";
+        public const string E0002 = "E0002";
+        public const string E0003 = "E0003";
+        public const string E0004 = "E0004";
+        public const string E0005 = "E0005";
+        public const string E0006 = "E0006";
+        public const string E0007 = "E0007";
+        public const string E0008 = "E0008";
+        public const string E1006 = "E1006";
+        public const string E1007 = "E1007";
+
+        public const string VoucherDeleteApprove = "VoucherDeleteApprove";
+        public const string Merchant = "Merchant";
+        public const string lbBatchNo = "lbBatchNo";
+        public const string lbStatus = "lbStatus";
+        public const string Text = "Text";
+    }
+}

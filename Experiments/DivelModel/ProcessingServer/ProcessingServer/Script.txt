@@ -1,0 +1,9 @@
+﻿CREATE TABLE [dbo].[ServerMessageQueue]
+(
+[Id] [int] NOT NULL IDENTITY(1, 1) NOT FOR REPLICATION,
+[Message] varchar(100) NULL,
+[ReceivedDate] DateTime NULL,
+[ProcessingMsgId] varchar(100) NULL,
+PRIMARY KEY CLUSTERED ([Id] ASC),
+)
+GO

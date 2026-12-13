@@ -1,0 +1,3 @@
+use BAGA2
+select top(1000) * from [dbo].[MessageQueue]
+select * from ServerMessageQueue
